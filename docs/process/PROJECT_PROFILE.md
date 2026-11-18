@@ -17,10 +17,10 @@ This is the project-specific half of the `agent-team` plugin's dispatcher playbo
 ## 2. Repo and stack
 - **Repo:** `lukehammer/LukeHammerWebsite`, **public**. Default branch: `main`.
 - **Layout:**
-  - `Client/`: Blazor WebAssembly site (pages in `Client/Pages`, photo shoot UI in `Client/PhotoShoot` and `Client/Pages/PhotoShoot`, static files in `Client/wwwroot`, SWA routes in `Client/staticwebapp.config.json`).
-  - `Api/`: Azure Functions API (.NET isolated), with seed data in `Api/data`.
-  - `Shared/`: models and rules shared by both.
-  - `UnitTest/`: xUnit tests.
+  - `Client/`: Blazor WebAssembly site on .NET 11 (pages in `Client/Pages`, photo shoot UI in `Client/PhotoShoot` and `Client/Pages/PhotoShoot`, static files in `Client/wwwroot`, SWA routes in `Client/staticwebapp.config.json`).
+  - `Api/`: Azure Functions API (.NET 10 isolated, the newest SWA managed Functions lists), with seed data in `Api/data`.
+  - `Shared/`: models and rules shared by both (netstandard2.0, so Client and Api can both use it).
+  - `UnitTest/`: xUnit tests (net10.0, matching the Api).
   - `tools/`, `scripts/`: one-off tools (seed formatting, photo import, copy-to-blob).
   - `docs/photoshoot/`: photo shoot docs, status and decisions.
 - **Solution or entry points:** `BlazorStaticWebApps.sln`.

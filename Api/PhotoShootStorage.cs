@@ -293,7 +293,7 @@ namespace ApiIsolated
         {
             var container = await ContainerAsync();
             var ids = new List<string>();
-            await foreach (var item in container.GetBlobsAsync(prefix: ShootPrefix))
+            await foreach (var item in container.GetBlobsAsync(traits: BlobTraits.None, states: BlobStates.None, prefix: ShootPrefix, cancellationToken: default))
             {
                 var name = item.Name.Substring(ShootPrefix.Length);
                 if (name.EndsWith(".json", StringComparison.OrdinalIgnoreCase))
