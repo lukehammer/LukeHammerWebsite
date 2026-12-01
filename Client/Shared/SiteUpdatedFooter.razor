@@ -1,0 +1,80 @@
+@inject HttpClient Http
+@inject NavigationManager Navigation
+
+@if (info is not null)
+{
+    <footer class="site-updated" aria-label="Site version">
+        <p class="line">
+            @if (info.Preview && info.PullRequestNumber is not null)
+            {
+                <span class="seg preview">Preview of PR #@info.PullRequestNumber</span>
+            }
+            <span class="seg">Code changed @info.CodeChangedPacific</span>
+            <span class="seg">Deployed @info.DeployedPacific (Pacific)</span>
+        </p>
+        <p class="line">
+            <span class="seg">Last change: @info.Description</span>
+            @if (IsSafeUrl(info.CommitUrl))
+            {
+                <a class="seg" href="@info.CommitUrl" target="_blank" rel="noopener">@info.ShortCommit</a>
+            }
+            @if (info.Recent is { Count: > 0 })
+            {
+                <button type="button" class="seg toggle" aria-expanded="@(expanded ? "true" : "false")" aria-controls="site-updated-recent" @onclick="Toggle">Last 5 changes</button>
+            }
+        </p>
+        @if (expanded && info.Recent is not null)
+        {
+            <ul id="site-updated-recent" class="recent">
+                @foreach (var change in info.Recent)
+                {
+                    <li>
+                        <span class="seg">@change.ChangedPacific</span>
+                        <span class="seg">@change.Description</span>
+                        @if (IsSafeUrl(change.CommitUrl))
+                        {
+                            <a class="seg" href="@change.CommitUrl" target="_blank" rel="noopener">@change.ShortCommit</a>
+                        }
+                    </li>
+                }
+            </ul>
+        }
+    </footer>
+}
+
+@code {
+    private BuildInfo? info;
+    private bool expanded;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            // build-info.json sits at the site root; the shared HttpClient may point at an API prefix.
+            // The ?t= value keeps browsers and caches from serving an old copy.
+            var url = new Uri(new Uri(Navigation.BaseUri), $"build-info.json?t={DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}");
+            using var request = new HttpRequestMessage(HttpMethod.Get, url);
+            using var response = await Http.SendAsync(request);
+            if (!response.IsSuccessStatusCode)
+            {
+                return;
+            }
+
+            var loaded = await response.Content.ReadFromJsonAsync<BuildInfo>();
+            if (loaded is not null && !string.IsNullOrWhiteSpace(loaded.CodeChangedPacific))
+            {
+                info = loaded;
+            }
+        }
+        catch (Exception)
+        {
+            // Missing file (local runs), a dev-server HTML fallback or a network failure: show no footer.
+            info = null;
+        }
+    }
+
+    private void Toggle() => expanded = !expanded;
+
+    private static bool IsSafeUrl(string? url) =>
+        url is not null && url.StartsWith("https://github.com/", StringComparison.Ordinal);
+}

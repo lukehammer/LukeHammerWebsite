@@ -9,6 +9,10 @@ self.addEventListener('fetch', event => {
     if (new URL(event.request.url).pathname.startsWith('/.auth/')) {
         return;
     }
+    // build-info.json (the footer's "last updated" data) must always come from the server, never a cache.
+    if (new URL(event.request.url).pathname === '/build-info.json') {
+        return;
+    }
     event.respondWith(onFetch(event));
 });
 

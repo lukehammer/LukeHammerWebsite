@@ -18,6 +18,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           submodules: true
+          fetch-depth: 0 # full history so the footer can list the last 5 changes
       # The Client is .NET 11; the SWA build service (Oryx) is not documented to support it, so build it here.
       # The Api stays on .NET 10 (newest runtime SWA managed Functions lists) and is still built by SWA.
       - uses: actions/setup-dotnet@v4
@@ -29,6 +30,14 @@ jobs:
         run: |
           dotnet publish Client/Client.csproj -c Release -o client-publish
           cp Client/staticwebapp.config.json client-publish/wwwroot/staticwebapp.config.json
+      - name: Write build info (footer data)
+        # PR number, title and head commit pass through env, never inlined into the shell script.
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: bash scripts/write-build-info.sh
       - name: Build And Deploy
         id: builddeploy
         uses: Azure/static-web-apps-deploy@v1
