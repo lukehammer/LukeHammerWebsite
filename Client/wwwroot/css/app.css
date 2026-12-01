@@ -634,6 +634,7 @@ body:has(.family-calm.is-camping) {
     gap: 0.6rem;
     margin: 0.25rem 0 1.25rem;
     font-size: 1.75rem;
+    font-weight: 700;
     line-height: 1.2;
     color: var(--fc-accent);
 }
@@ -693,7 +694,11 @@ body:has(.family-calm.is-camping) {
 .family-calm .camping-voters,
 .family-calm .camping-voter-line,
 .family-calm .camping-voters-label,
-.family-calm .camping-table th {
+.family-calm .camping-table th,
+.family-calm .camping-voter-name,
+.family-calm .camping-bring-person,
+.family-calm .camping-score,
+.family-calm .camping-option-label {
     font-size: 1rem;
     color: var(--fc-hint);
 }
@@ -715,6 +720,7 @@ body:has(.family-calm.is-camping) {
     gap: 0.65rem;
     margin: 0 0 1rem;
     font-size: 1.5rem;
+    font-weight: 700;
     line-height: 1.25;
     color: var(--fc-text);
 }
@@ -791,6 +797,15 @@ body:has(.family-calm.is-camping) {
     background-color: #fff;
     border: 2px solid #6e6e6e;
     border-radius: 10px;
+}
+
+.family-calm .form-select {
+    padding-right: 2.5rem;
+    text-overflow: ellipsis;
+}
+
+.family-calm .family-event-status {
+    margin-bottom: 1rem;
 }
 
 .family-calm .form-control::placeholder {
@@ -965,7 +980,7 @@ body:has(.family-calm.is-camping) {
 }
 
 .family-calm .family-rsvp-badge {
-    font-size: 0.95rem;
+    font-size: 1rem;
     font-weight: 600;
     background: #e3f1e8;
     color: #164a2d;
