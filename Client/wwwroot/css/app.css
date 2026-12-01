@@ -541,190 +541,497 @@ a, .btn-link {
     margin-top: 1.5rem;
 }
 
-/* Family Events themes. A montage fills the page behind everything; the white wash and see-through cards keep text readable. */
-.family-theme-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-}
-
-.family-theme-backdrop.is-christmas {
-    background:
-        linear-gradient(rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.4)),
-        url("../images/family-events/christmas-montage.jpg") 0 0 / 420px 420px repeat,
-        #fff;
-}
-
-.family-theme-backdrop.is-camping {
-    background:
-        linear-gradient(rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.4)),
-        url("../images/family-events/camping-montage.jpg") 0 0 / 420px 420px repeat,
-        #fff;
-}
-
 /*
- * Readability: text never sits on the montage. Everything people read or tap is on a solid surface
- * (cards, plates, buttons); the montage only fills the page edges, or a top banner on phones where
- * there are no edges to speak of.
+ * Family Events: calm look. Everything is scoped under .family-calm so /Camping, /FamilyNotes and /Sports
+ * (which share the camping-* classes and the install prompt) are untouched.
+ * Themes: is-christmas (soft pink-cream, red), is-camping (sage, forest green), is-plain (cream, blue).
  */
-.family-theme > h1,
-.family-theme > .family-event-picker label,
-.family-theme > p,
-.family-theme .family-event-organizer {
-    display: inline-block;
-    padding: 0.15rem 0.6rem;
-    border-radius: 8px;
-    background: #fff;
+.family-calm {
+    --fc-accent: #1f4e79;
+    --fc-accent-dark: #163a5a;
+    --fc-chosen: #1e5c3a;
+    --fc-soft: #e8e2d8;
+    --fc-border: #ddd5c8;
+    --fc-text: #1c1c1c;
+    --fc-hint: #3b3b3b;
+    --fc-focus: #1a5fb4;
+    max-width: 720px;
+    padding-top: 1.25rem;
+    padding-bottom: max(3rem, env(safe-area-inset-bottom));
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--fc-text);
 }
 
-.family-theme .family-event-organizer {
-    display: flex;
-    padding: 0.75rem 1rem;
+.family-calm.is-christmas {
+    --fc-accent: #a3171c;
+    --fc-accent-dark: #7d1015;
+    --fc-chosen: #1e5c3a;
+    --fc-soft: #f3dcd4;
+    --fc-border: #e6cfc6;
 }
 
-.family-theme > h1 {
-    padding: 0.25rem 0.85rem;
+.family-calm.is-camping {
+    --fc-accent: #2d5e3e;
+    --fc-accent-dark: #1f4a2f;
+    --fc-chosen: #6b4423;
+    --fc-soft: #d6e2cc;
+    --fc-border: #c9d6bd;
 }
 
-.family-theme.is-christmas > h1 {
-    color: #b3121f;
-}
-
-.family-theme.is-camping > h1 {
-    color: #2d6a4f;
-}
-
-.family-theme > .camping-error,
-.family-theme > .camping-success {
-    padding: 0.5rem 0.75rem;
-    border-radius: 6px;
-    background: #fff;
-    text-shadow: none;
-}
-
-.family-theme > .camping-error {
-    color: #b00020;
-}
-
-.family-theme > .camping-success {
-    color: #1b6e1b;
-}
-
-.family-theme .camping-card {
-    background: #fff;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
-}
-
-@media (max-width: 767.98px) {
-    .family-theme-backdrop.is-christmas {
-        background: #f6ece8;
+@media (min-width: 768px) {
+    .family-calm {
+        font-size: 19px;
     }
+}
 
-    .family-theme-backdrop.is-camping {
-        background: #eee9da;
-    }
+/* The page colour fills the whole window, behind the narrow column. */
+body:has(.family-calm) {
+    background: #fbf7f0;
+}
 
-    .family-theme.is-christmas {
-        background:
-            linear-gradient(to bottom, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.3) 140px, #f6ece8 230px),
-            url("../images/family-events/christmas-montage.jpg") top center / 240px 240px repeat-x,
-            #f6ece8;
-    }
+body:has(.family-calm.is-christmas) {
+    background: #f9eee8;
+}
 
-    .family-theme.is-camping {
-        background:
-            linear-gradient(to bottom, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.3) 140px, #eee9da 230px),
-            url("../images/family-events/camping-montage.jpg") top center / 240px 240px repeat-x,
-            #eee9da;
+body:has(.family-calm.is-camping) {
+    background: #e9efe3;
+}
+
+/* One thin picture strip at the top, with a coloured line under it. */
+.family-strip {
+    height: 84px;
+    background-position: left center;
+    background-repeat: repeat-x;
+    background-size: 210px 210px;
+    border-bottom: 6px solid #a3171c;
+}
+
+.family-strip.is-christmas {
+    background-image: url("../images/family-events/christmas-montage.jpg");
+}
+
+.family-strip.is-camping {
+    background-image: url("../images/family-events/camping-montage.jpg");
+    border-bottom-color: #2d5e3e;
+}
+
+@media (min-width: 768px) {
+    .family-strip {
+        height: 96px;
     }
 }
 
 @media (prefers-contrast: more), (forced-colors: active) {
-    .family-theme-backdrop {
+    .family-strip {
         display: none;
     }
+}
 
-    .family-theme.is-christmas,
-    .family-theme.is-camping {
-        background: none;
+.family-calm h1 {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0.25rem 0 1.25rem;
+    font-size: 1.75rem;
+    line-height: 1.2;
+    color: var(--fc-accent);
+}
+
+@media (min-width: 768px) {
+    .family-calm h1 {
+        font-size: 2rem;
     }
 }
 
-.family-theme.is-christmas > h1::before {
-    content: "\1F384  ";
+.family-holly {
+    width: 40px;
+    height: 40px;
+    flex: none;
 }
 
-.family-theme.is-christmas > h1::after {
-    content: "  \1F381";
+.family-calm.is-camping .family-holly,
+.family-calm.is-plain .family-holly {
+    display: none;
 }
 
-.family-theme.is-christmas::before {
-    content: "";
+.family-calm label,
+.family-calm .camping-field legend {
     display: block;
-    height: 34px;
-    margin: -0.5rem 0 0.5rem;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='34' viewBox='0 0 120 34'%3E%3Cpath d='M0 4Q30 24 60 4T120 4' stroke='%23163d24' stroke-width='2' fill='none'/%3E%3Cg stroke='%23163d24' stroke-width='1'%3E%3Crect x='13' y='12' width='4' height='4' fill='%23163d24'/%3E%3Crect x='43' y='12' width='4' height='4' fill='%23163d24'/%3E%3Crect x='73' y='12' width='4' height='4' fill='%23163d24'/%3E%3Crect x='103' y='12' width='4' height='4' fill='%23163d24'/%3E%3C/g%3E%3Cellipse cx='15' cy='22' rx='4.5' ry='7' fill='%23ff3b3b'/%3E%3Cellipse cx='45' cy='22' rx='4.5' ry='7' fill='%23ffd23f'/%3E%3Cellipse cx='75' cy='22' rx='4.5' ry='7' fill='%233fa9ff'/%3E%3Cellipse cx='105' cy='22' rx='4.5' ry='7' fill='%2342d16f'/%3E%3C/svg%3E") repeat-x left top;
-    filter: drop-shadow(0 0 4px rgba(255, 230, 150, 0.6));
+    font-weight: 600;
+    font-size: 1em;
+    margin-bottom: 0.4rem;
+    color: var(--fc-text);
 }
 
-.family-theme.is-christmas .camping-card {
-    border: 2px solid #b3121f;
-    border-top: 8px solid transparent;
-    border-image: repeating-linear-gradient(45deg, #b3121f 0 10px, #fff 10px 20px, #1b7a3e 20px 30px, #fff 30px 40px) 8 / 8px 2px 2px 2px;
-    border-radius: 0;
+.family-calm .family-event-check {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 48px;
 }
 
-.family-theme.is-christmas .camping-card h2 {
-    color: #b3121f;
+.family-calm .family-event-check input {
+    width: 1.5rem;
+    height: 1.5rem;
+    flex: none;
 }
 
-.family-theme.is-christmas .btn-primary {
-    background-color: #b3121f;
-    border-color: #b3121f;
+.family-calm .camping-intro,
+.family-calm p {
+    color: var(--fc-text);
+    line-height: 1.6;
 }
 
-.family-theme.is-christmas .btn-primary:hover,
-.family-theme.is-christmas .btn-primary:focus {
-    background-color: #8c0f1a;
-    border-color: #8c0f1a;
+.family-calm .camping-hint,
+.family-calm .family-rsvp-people-hint,
+.family-calm .family-rsvp-note,
+.family-calm .family-qa-meta,
+.family-calm .family-qa-empty,
+.family-calm .family-qa-unanswered,
+.family-calm .camping-no-votes,
+.family-calm .camping-voters,
+.family-calm .camping-voter-line,
+.family-calm .camping-voters-label,
+.family-calm .camping-table th {
+    font-size: 1rem;
+    color: var(--fc-hint);
 }
 
-.family-theme.is-christmas .family-rsvp-bar-fill {
-    background: repeating-linear-gradient(45deg, #b3121f 0 8px, #1b7a3e 8px 16px);
+/* Cards: white, thin warm border, rounded, faint shadow, thick accent top edge. */
+.family-calm .camping-card {
+    background: #fff;
+    border: 1px solid var(--fc-border);
+    border-top: 8px solid var(--fc-accent);
+    border-radius: 14px;
+    padding: 1.5rem 1.25rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 }
 
-.family-theme.is-camping > h1::before {
-    content: "\26FA  ";
+.family-calm .camping-card h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin: 0 0 1rem;
+    font-size: 1.5rem;
+    line-height: 1.25;
+    color: var(--fc-text);
 }
 
-.family-theme.is-camping > h1::after {
-    content: "  \1F525";
+.family-calm .family-event-card h2 {
+    font-size: 1.75rem;
+    color: var(--fc-accent);
 }
 
-.family-theme.is-camping .camping-card {
-    background: #fffdf7;
-    border: 1px solid #8b6b3d;
-    border-top: 6px solid #2d6a4f;
+.family-step {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 50%;
+    background: var(--fc-accent);
+    color: #fff;
+    font-size: 1.15rem;
+    font-weight: 700;
 }
 
-.family-theme.is-camping .camping-card h2 {
-    color: #2d6a4f;
+.family-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
 
-.family-theme.is-camping .btn-primary {
-    background-color: #2d6a4f;
-    border-color: #2d6a4f;
+.family-calm .family-event-when {
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
 }
 
-.family-theme.is-camping .btn-primary:hover,
-.family-theme.is-camping .btn-primary:focus {
-    background-color: #1f4d39;
-    border-color: #1f4d39;
+.family-calm .family-event-location,
+.family-calm .family-event-description {
+    color: var(--fc-text);
+    margin-bottom: 0.75rem;
 }
 
-.family-theme.is-camping .family-rsvp-bar-fill {
-    background: linear-gradient(90deg, #2d6a4f, #e76f51);
+.family-calm .family-event-location a {
+    color: #0b4a9e;
+    font-weight: 600;
+    text-underline-offset: 3px;
+}
+
+.family-calm .family-event-status {
+    background: #fff3cd;
+    color: #4d3800;
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+}
+
+.family-calm .family-event-status.is-locked {
+    background: #ebebeb;
+    color: #2f2f2f;
+}
+
+/* Inputs: big, dark border, thick focus ring. */
+.family-calm .form-control,
+.family-calm .form-select,
+.family-calm .camping-input,
+.family-calm textarea {
+    min-height: 56px;
+    padding: 0.6rem 0.85rem;
+    font-size: 1em;
+    color: var(--fc-text);
+    background-color: #fff;
+    border: 2px solid #6e6e6e;
+    border-radius: 10px;
+}
+
+.family-calm .form-control::placeholder {
+    color: #6b6b6b;
+}
+
+.family-calm .form-control:focus,
+.family-calm .form-select:focus,
+.family-calm .camping-input:focus {
+    border-color: #6e6e6e;
+    box-shadow: none;
+    outline: 3px solid var(--fc-focus);
+    outline-offset: 2px;
+}
+
+.family-calm button:focus-visible,
+.family-calm a:focus-visible {
+    outline: 3px solid var(--fc-focus);
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+/* Buttons: big. Primary uses the accent; secondary is white with a dark border. */
+.family-calm .camping-btn {
+    min-height: 56px;
+    padding: 0.6rem 1.4rem;
+    font-size: 1em;
+    font-weight: 600;
+    border-radius: 10px;
+    border-width: 2px;
+}
+
+.family-calm .btn-primary {
+    background-color: var(--fc-accent);
+    border-color: var(--fc-accent);
+    color: #fff;
+}
+
+.family-calm .btn-primary:hover,
+.family-calm .btn-primary:focus {
+    background-color: var(--fc-accent-dark);
+    border-color: var(--fc-accent-dark);
+    color: #fff;
+}
+
+.family-calm .btn-secondary,
+.family-calm .camping-btn-secondary,
+.family-calm .btn-outline-secondary {
+    background: #fff;
+    color: var(--fc-text);
+    border-color: #6e6e6e;
+}
+
+.family-calm .btn-secondary:hover,
+.family-calm .btn-outline-secondary:hover {
+    background: #f1ede6;
+    color: var(--fc-text);
+    border-color: #4a4a4a;
+}
+
+.family-calm .btn-outline-danger {
+    background: #fff;
+    color: #8a1220;
+    border-color: #8a1220;
+}
+
+.family-calm .btn:disabled {
+    opacity: 0.6;
+}
+
+.family-calm .camping-bring-edit-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* Small secondary buttons and text links stay at least 48px tall. */
+.family-calm .camping-remove-btn,
+.family-calm .camping-item-edit-btn,
+.family-calm .camping-edit-link {
+    min-height: 48px;
+    font-size: 1rem;
+}
+
+.family-calm .camping-remove-btn,
+.family-calm .camping-item-edit-btn {
+    padding: 0.4rem 1rem;
+    border: 2px solid #6e6e6e;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--fc-text);
+}
+
+.family-calm .camping-edit-link {
+    color: #0b4a9e;
+}
+
+/* RSVP: three big full-width buttons; the chosen one turns solid with a tick. */
+.family-calm .family-rsvp-buttons {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0 0 1.25rem;
+}
+
+@media (min-width: 768px) {
+    .family-calm .family-rsvp-buttons {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.family-calm .family-rsvp-choice {
+    width: 100%;
+    justify-content: center;
+    background: #fff;
+    color: var(--fc-text);
+    border-color: #6e6e6e;
+}
+
+.family-calm .family-rsvp-choice.is-chosen,
+.family-calm .family-rsvp-choice.is-chosen:hover,
+.family-calm .family-rsvp-choice.is-chosen:focus {
+    background: var(--fc-chosen);
+    border-color: var(--fc-chosen);
+    color: #fff;
+}
+
+.family-calm .family-rsvp-summary {
+    font-size: 1.15rem;
+}
+
+.family-calm .family-rsvp-goal {
+    font-size: 1rem;
+    color: var(--fc-hint);
+}
+
+.family-calm .family-rsvp-bar {
+    height: 14px;
+    background: var(--fc-soft);
+}
+
+.family-calm .family-rsvp-bar-fill {
+    background: var(--fc-chosen);
+}
+
+.family-calm .family-rsvp-save-status {
+    color: var(--fc-chosen);
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.family-calm .family-rsvp-person {
+    display: grid;
+    grid-template-columns: 1fr 9rem;
+    gap: 0.6rem;
+    margin-bottom: 0.6rem;
+}
+
+@media (max-width: 560px) {
+    .family-calm .family-rsvp-person {
+        grid-template-columns: 1fr 7rem;
+    }
+
+    .family-calm .camping-btn {
+        width: 100%;
+    }
+}
+
+.family-calm .family-rsvp-list li {
+    padding: 0.7rem 0;
+    border-top: 1px solid var(--fc-border);
+}
+
+.family-calm .family-rsvp-badge {
+    font-size: 0.95rem;
+    font-weight: 600;
+    background: #e3f1e8;
+    color: #164a2d;
+}
+
+.family-calm .family-rsvp-badge.is-maybe {
+    background: #fff1d6;
+    color: #6b4500;
+}
+
+/* Voting arrows: bigger. */
+.family-calm .family-vote-btn,
+.family-calm .camping-vote-btn {
+    width: 52px;
+    height: 52px;
+    min-height: 52px;
+    font-size: 1.2rem;
+    border: 2px solid #6e6e6e;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--fc-text);
+}
+
+.family-calm .family-vote-btn.is-active,
+.family-calm .camping-vote-btn.is-active {
+    background: var(--fc-chosen);
+    border-color: var(--fc-chosen);
+    color: #fff;
+}
+
+.family-calm .family-vote-score,
+.family-calm .camping-score {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.family-calm .camping-option-row,
+.family-calm .family-qa-question {
+    border-color: var(--fc-border);
+}
+
+.family-calm .camping-table,
+.family-calm .camping-table th,
+.family-calm .camping-table td {
+    color: var(--fc-text);
+    border-color: var(--fc-border);
+}
+
+.family-calm .camping-error,
+.family-calm .family-inline-error {
+    color: #8a0d1c;
+}
+
+.family-calm .camping-success {
+    color: #14532d;
+}
+
+.family-calm .family-event-picker {
+    max-width: none;
+    margin-bottom: 1.25rem;
+}
+
+.family-calm .family-event-organizer {
+    text-align: center;
+    justify-content: center;
+    margin-top: 2rem;
 }
 
 .camping-card {

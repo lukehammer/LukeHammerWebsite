@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock-up: calmer Family Events</title>
+<style>
+  :root {
+    --ground: #fbf7f0;
+    --card: #ffffff;
+    --line: #ddd5c8;
+    --text: #1c1c1c;
+    --soft-text: #3b3b3b;
+    --accent: #a3171c;      /* Christmas red: 7.5:1 on white */
+    --accent-dark: #7d1015;
+    --green: #1e5c3a;
+    --focus: #1a5fb4;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    font-size: 19px;
+    line-height: 1.6;
+  }
+  .strip {
+    height: 84px;
+    background: url("../../../Client/wwwroot/images/family-events/christmas-montage.jpg") left center / 210px 210px repeat-x;
+    border-bottom: 4px solid var(--accent);
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
+  h1 {
+    display: flex; align-items: center; gap: .6rem;
+    margin: .25rem 0 1.25rem;
+    font-size: 2rem; line-height: 1.2; color: var(--accent);
+  }
+  h1 svg { width: 40px; height: 40px; flex: none; }
+  label, .label { display: block; font-weight: 600; margin-bottom: .4rem; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 1.5rem 1.25rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,.06);
+  }
+  .card.event { border-top: 6px solid var(--accent); }
+  h2 {
+    display: flex; align-items: center; gap: .65rem;
+    margin: 0 0 1rem; font-size: 1.5rem; line-height: 1.25; color: var(--text);
+  }
+  .event h2 { font-size: 1.75rem; color: var(--accent); }
+  .step {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.2rem; height: 2.2rem; border-radius: 50%;
+    background: var(--accent); color: #fff; font-size: 1.15rem; font-weight: 700;
+  }
+  .when { font-weight: 700; font-size: 1.2rem; margin: 0 0 .5rem; }
+  .map { display: inline-flex; gap: .4rem; align-items: center; color: var(--focus); font-weight: 600; margin-bottom: .75rem; text-underline-offset: 3px; }
+  p { margin: 0 0 1rem; }
+  .hint { color: var(--soft-text); font-size: 1rem; }
+  input, select, textarea {
+    width: 100%; min-height: 56px; padding: .6rem .85rem;
+    font: inherit; color: var(--text); background: #fff;
+    border: 2px solid #6e6e6e; border-radius: 10px;
+  }
+  input::placeholder { color: #6b6b6b; }
+  input:focus, select:focus, button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .field { margin-bottom: 1.25rem; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+    min-height: 56px; padding: .6rem 1.4rem;
+    font: inherit; font-weight: 600; border-radius: 10px; cursor: pointer;
+    border: 2px solid var(--accent); background: var(--accent); color: #fff;
+  }
+  .btn.secondary { background: #fff; color: var(--text); border-color: #6e6e6e; }
+  .btn.small { min-height: 48px; padding: .4rem 1rem; font-size: 1rem; }
+  .rsvp { display: grid; gap: .75rem; margin: 0 0 1.25rem; }
+  .rsvp .btn { width: 100%; justify-content: flex-start; padding-left: 1.1rem; }
+  .rsvp .btn.chosen { background: var(--green); border-color: var(--green); }
+  .rsvp .btn:not(.chosen) { background: #fff; color: var(--text); border-color: #6e6e6e; }
+  .summary { font-size: 1.15rem; margin-bottom: .75rem; }
+  .bar { height: 14px; border-radius: 99px; background: #e8e2d8; overflow: hidden; margin-bottom: .4rem; }
+  .bar > div { height: 100%; width: 60%; background: var(--green); }
+  .saved { display: inline-flex; gap: .4rem; align-items: center; color: var(--green); font-weight: 600; }
+  .person { display: grid; grid-template-columns: 1fr 9rem; gap: .6rem; margin-bottom: .6rem; }
+  .list { list-style: none; padding: 0; margin: 1.25rem 0 0; }
+  .list li { padding: .7rem 0; border-top: 1px solid var(--line); }
+  .badge { display: inline-block; min-width: 5.5rem; text-align: center; padding: .1rem .6rem; margin-right: .5rem; border-radius: 99px; font-size: .95rem; font-weight: 600; background: #e3f1e8; color: #164a2d; }
+  .badge.maybe { background: #fff1d6; color: #6b4500; }
+  .vote-row { display: flex; align-items: center; gap: .75rem; padding: .75rem 0; border-top: 1px solid var(--line); }
+  .vote-row .name { flex: 1; font-weight: 600; }
+  .arrow { width: 52px; height: 52px; border-radius: 10px; border: 2px solid #6e6e6e; background: #fff; font-size: 1.2rem; cursor: pointer; }
+  .arrow.on { background: var(--green); border-color: var(--green); color: #fff; }
+  .score { min-width: 1.5rem; text-align: center; font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: .7rem .25rem; border-top: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 1rem; color: var(--soft-text); border-top: none; }
+  .row-inline { display: flex; gap: .6rem; flex-wrap: wrap; }
+  .row-inline input { flex: 1 1 12rem; }
+  .qa { border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 1rem; }
+  .meta { font-size: 1rem; color: var(--soft-text); }
+  .organizer { text-align: center; }
+  .linkbtn { background: none; border: 0; font: inherit; font-size: 1rem; color: var(--focus); text-decoration: underline; min-height: 48px; cursor: pointer; }
+  .note { max-width: 720px; margin: 0 auto; padding: .75rem 1rem; background: #fff8d6; border-bottom: 1px solid #e6d48a; font-size: 15px; line-height: 1.4; }
+  @media (max-width: 560px) {
+    body { font-size: 18px; }
+    h1 { font-size: 1.75rem; }
+    .btn { width: 100%; }
+    .person { grid-template-columns: 1fr 7rem; }
+  }
+</style>
+</head>
+<body>
+<div class="note">MOCK-UP ONLY: sample names, nothing saves. Shows the look, not new features.</div>
+<div class="strip" aria-hidden="true"></div>
+<main>
+  <h1>
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <path d="M20 22c-4-7-12-8-16-5 4 1 5 4 4 7 4-3 9-3 12-2z" fill="#1e5c3a"/>
+      <path d="M20 22c4-7 12-8 16-5-4 1-5 4-4 7-4-3-9-3-12-2z" fill="#2a7a4e"/>
+      <circle cx="17" cy="24" r="3.4" fill="#a3171c"/><circle cx="23" cy="24" r="3.4" fill="#c4232a"/><circle cx="20" cy="28.5" r="3.4" fill="#a3171c"/>
+    </svg>
+    Family Events
+  </h1>
+
+  <div class="field">
+    <label for="ev">Event</label>
+    <select id="ev"><option>Saturday, Dec 12 — Christmas Party</option></select>
+  </div>
+
+  <section class="card event">
+    <h2>Christmas Party</h2>
+    <p class="when">Saturday, December 12, 2026 at 5:00 PM</p>
+    <a class="map" href="#">📍 Open the address in Maps</a>
+    <p>Hello Family! It's a potluck and White Santa gift exchange. Post what you'd like to bring below.</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="step">1</span> Your name</h2>
+    <div class="field">
+      <label for="nm">Type your name</label>
+      <input id="nm" value="Aunt Mary">
+    </div>
+    <p class="hint">Your name is shown next to your reply, sign-ups, votes and questions.</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="step">2</span> Are you coming?</h2>
+    <p class="summary"><strong>6 families going</strong> · 19 people (13 adults, 6 kids) · 1 maybe</p>
+    <div class="bar"><div></div></div>
+    <p class="hint">Need 4 more of 10 families · Please reply by Friday, December 4</p>
+    <div class="rsvp" role="group" aria-label="Your answer">
+      <button class="btn chosen">✓ We're in!</button>
+      <button class="btn">Maybe</button>
+      <button class="btn">Can't make it</button>
+    </div>
+    <div class="field">
+      <label for="hc">How many people?</label>
+      <input id="hc" type="number" value="2" style="max-width:9rem">
+    </div>
+    <p class="label">Who's coming? For kids, pick their age.</p>
+    <div class="person"><input value="Mary" aria-label="Name of person 1"><select aria-label="Age of person 1"><option>Adult</option></select></div>
+    <div class="person"><input value="Sam" aria-label="Name of person 2"><select aria-label="Age of person 2"><option>7</option></select></div>
+    <div class="field" style="margin-top:1rem">
+      <label for="nt">Note (optional)</label>
+      <input id="nt" placeholder="For example: arriving late">
+    </div>
+    <p class="saved">✓ Saved</p>
+    <ul class="list">
+      <li><span class="badge">Going</span><strong>Uncle Joe</strong> (3)</li>
+      <li><span class="badge">Going</span><strong>Grandma Ruth</strong> (1)</li>
+      <li><span class="badge maybe">Maybe</span><strong>Cousin Dana</strong> (4)</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="step">3</span> What will you bring?</h2>
+    <div class="field">
+      <label for="br">What dish are you bringing to go with the ham and green beans?</label>
+      <input id="br" placeholder="For example: chips and salsa">
+    </div>
+    <button class="btn">Save what I'm bringing</button>
+  </section>
+
+  <section class="card">
+    <h2>What kind of potluck would you like?</h2>
+    <p class="hint">Tap ▲ for yes, ▼ for no.</p>
+    <div class="vote-row"><span class="name">Free for all</span><button class="arrow on" aria-label="Upvote">▲</button><span class="score">5</span><button class="arrow" aria-label="Downvote">▼</button></div>
+    <div class="vote-row"><span class="name">Mexican</span><button class="arrow" aria-label="Upvote">▲</button><span class="score">2</span><button class="arrow" aria-label="Downvote">▼</button></div>
+  </section>
+
+  <section class="card">
+    <h2>What everyone is bringing</h2>
+    <table>
+      <thead><tr><th>Item</th><th>Person</th></tr></thead>
+      <tbody>
+        <tr><td>Mashed potatoes</td><td>Uncle Joe</td></tr>
+        <tr><td>Pumpkin pie</td><td>Grandma Ruth</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Questions &amp; answers</h2>
+    <div class="field">
+      <label for="q">Ask everyone a question</label>
+      <input id="q" placeholder="For example: Is there parking nearby?">
+    </div>
+    <button class="btn secondary">Ask question</button>
+    <div class="qa">
+      <p class="meta"><strong>Cousin Dana</strong> asked 2 days ago</p>
+      <p>Should we bring chairs?</p>
+      <p class="meta" style="margin-left:1rem"><strong>Uncle Joe</strong> answered: Yes, a few folding chairs would help.</p>
+    </div>
+  </section>
+
+  <section class="organizer"><button class="linkbtn">Organizer sign in</button></section>
+</main>
+</body>
+</html>

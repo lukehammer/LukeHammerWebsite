@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock-up: Christmas vs camping colours</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #888; font-family: "Segoe UI", system-ui, Arial, sans-serif; font-size: 18px; line-height: 1.6; color: #1c1c1c; }
+  .pair { display: flex; gap: 16px; padding: 16px; justify-content: center; }
+  .phone { width: 375px; flex: none; border-radius: 18px; overflow: hidden; }
+  .christmas { --ground: #f9eee8; --accent: #a3171c; --chosen: #1e5c3a; --soft: #f3dcd4; --line: #e6cfc6; --strip: url("../../../Client/wwwroot/images/family-events/christmas-montage.jpg"); }
+  .camping   { --ground: #e9efe3; --accent: #2d5e3e; --chosen: #6b4423; --soft: #d6e2cc; --line: #c9d6bd; --strip: url("../../../Client/wwwroot/images/family-events/camping-montage.jpg"); }
+  .phone { background: var(--ground); }
+  .tag { text-align: center; font-weight: 700; color: #fff; background: #333; padding: 4px; font-size: 15px; }
+  .strip { height: 84px; background: var(--strip) left center / 210px 210px repeat-x; border-bottom: 6px solid var(--accent); }
+  main { padding: 1rem; }
+  h1 { margin: .25rem 0 1rem; color: var(--accent); font-size: 1.75rem; line-height: 1.2; }
+  .card { background: #fff; border: 1px solid var(--line); border-top: 8px solid var(--accent); border-radius: 14px; padding: 1.25rem; margin-bottom: 1.25rem; }
+  h2 { display: flex; align-items: center; gap: .6rem; margin: 0 0 .75rem; font-size: 1.4rem; line-height: 1.25; }
+  .event h2 { color: var(--accent); font-size: 1.6rem; }
+  .step { width: 2.1rem; height: 2.1rem; border-radius: 50%; display: inline-grid; place-items: center; background: var(--accent); color: #fff; font-size: 1.1rem; font-weight: 700; flex: none; }
+  .when { font-weight: 700; margin: 0 0 .5rem; }
+  p { margin: 0 0 .75rem; }
+  .btn { display: flex; align-items: center; width: 100%; min-height: 56px; padding: .5rem 1.1rem; margin-bottom: .7rem; font: inherit; font-weight: 600; border-radius: 10px; border: 2px solid #6e6e6e; background: #fff; color: #1c1c1c; }
+  .btn.chosen { background: var(--chosen); border-color: var(--chosen); color: #fff; }
+  .btn.main { background: var(--accent); border-color: var(--accent); color: #fff; justify-content: center; }
+  .bar { height: 14px; border-radius: 99px; background: var(--soft); overflow: hidden; margin-bottom: .75rem; }
+  .bar > div { height: 100%; width: 60%; background: var(--chosen); }
+</style>
+</head>
+<body>
+<div class="pair">
+  <div class="phone christmas">
+    <div class="tag">CHRISTMAS</div>
+    <div class="strip"></div>
+    <main>
+      <h1>Family Events</h1>
+      <section class="card event"><h2>Christmas Party</h2><p class="when">Saturday, December 12 at 5:00 PM</p><p>Potluck and gift exchange.</p></section>
+      <section class="card"><h2><span class="step">2</span> Are you coming?</h2><div class="bar"><div></div></div>
+        <button class="btn chosen">✓ We're in!</button><button class="btn">Maybe</button><button class="btn">Can't make it</button></section>
+      <section class="card"><h2><span class="step">3</span> What will you bring?</h2><button class="btn main">Save what you're bringing</button></section>
+    </main>
+  </div>
+  <div class="phone camping">
+    <div class="tag">CAMPING</div>
+    <div class="strip"></div>
+    <main>
+      <h1>Family Events</h1>
+      <section class="card event"><h2>Summer Camping Trip</h2><p class="when">Friday, July 9 at 3:00 PM</p><p>Tents, s'mores and a potluck.</p></section>
+      <section class="card"><h2><span class="step">2</span> Are you coming?</h2><div class="bar"><div></div></div>
+        <button class="btn chosen">✓ We're in!</button><button class="btn">Maybe</button><button class="btn">Can't make it</button></section>
+      <section class="card"><h2><span class="step">3</span> What will you bring?</h2><button class="btn main">Save what you're bringing</button></section>
+    </main>
+  </div>
+</div>
+</body>
+</html>
