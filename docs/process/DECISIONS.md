@@ -44,6 +44,13 @@ Newest first. Append only: a changed decision gets a new entry; old entries are 
 - **Decided (Luke):** the ShowStill card on `/projects` has a "Demo" badge and two links, both opening in a new tab with no `nofollow`: "See how it works (preview)" (brave-cliff-03cdb131e.6.azurestaticapps.net/demo.html) and "View the photo library" (the same site's home page, 12 finished, labelled photos). The text says the app itself is still being built.
 - **Replaces:** the 2026-11-14 choice that ShowStill had a description only and no link. ShowStill stays the last card.
 
+## 2026-11-17: Client on .NET 11, Api and tests on .NET 10
+- **Decided:** Client moves to net11.0 (packages 11.0.0). Api, UnitTest and tools move to net10.0. Shared stays netstandard2.0.
+- **Why:** Microsoft's SWA runtimes page lists `dotnet-isolated:10.0` as the newest for managed Functions and has no 11.0 row (https://learn.microsoft.com/en-us/azure/static-web-apps/languages-runtimes). Docs don't say whether the SWA build service (Oryx) builds .NET 11, so the workflow now installs the SDKs, publishes the Client itself and deploys with `skip_app_build`. The Api is still built by SWA on .NET 10.
+- **Packages:** Functions Worker 2.52.0, Worker.Sdk 2.1.0, Extensions.Http 3.3.0, Azure.Storage.Blobs 12.30.1, System.Text.Json 10.0.0 (Shared). Worker has no net11.0 asset yet.
+- **Side effects:** BL0012/BL0016 (new Blazor analyzers) are silenced in the Client rather than editing many pages. One Blobs call needed explicit arguments. The WebAssembly.DevServer package is marked deprecated by NuGet; kept for now.
+- **Revisit:** move the Api to net11.0 when SWA lists `dotnet-isolated:11.0`.
+
 ## 2026-11-14: Public Projects page at /projects
 - **Decided (Luke):** a public page at `/projects` with a "Projects" link in the left menu, listing his projects with a short plain-words summary and a direct link. Links are ordinary backlinks (no `nofollow`), opening in a new tab.
 - **Entries, in order:** Lucky Luke Magic (luckylukemagic.com, his main site); Capture Checklist (capturechecklist.com); Show Planner (its Azure address); Greg Moreland's website; ShowStill.
