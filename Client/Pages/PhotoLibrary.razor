@@ -127,7 +127,9 @@
                     <button type="button" class="lib-open" @onclick="() => Open(index)" aria-label="View every version of @photo.Title">
                         @if (photo.ThumbnailUrl != null)
                         {
-                            <img src="@photo.ThumbnailUrl" alt="Lucky Luke Magic: @photo.Title, @photo.Category.ToLowerInvariant()" loading="lazy" />
+                            var thumbnailSize = ThumbnailSource(photo);
+                            <img src="@photo.ThumbnailUrl" alt="Lucky Luke Magic: @photo.Title, @photo.Category.ToLowerInvariant()" loading="lazy"
+                                 width="@thumbnailSize?.WidthPx" height="@thumbnailSize?.HeightPx" />
                         }
                         else
                         {
@@ -429,6 +431,11 @@
     };
 
     private static string VersionName(LibraryVersion version) => (version.IsCropped ? "Cropped, " : "Uncropped, ") + ShortName(version);
+
+    // The version the card thumbnail was made from. Its width and height give the thumbnail's shape, so the browser
+    // can hold the space before the picture arrives. Null (no size known) leaves the attributes off.
+    private static LibraryVersion? ThumbnailSource(LibraryPhoto photo) =>
+        photo.Versions.FirstOrDefault(version => version.ThumbnailUrl == photo.ThumbnailUrl && version.WidthPx > 0 && version.HeightPx > 0);
 
     private static bool IsTransparent(LibraryVersion version) => version.Kind is "CroppedTransparent" or "Transparent";
 
