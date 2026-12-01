@@ -1,8 +1,8 @@
 # Blazor Starter Application
 
-This template contains an example .NET 7 [Blazor WebAssembly](https://docs.microsoft.com/aspnet/core/blazor/?view=aspnetcore-6.0#blazor-webassembly) client application, a .NET 7 C# [Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-overview), and a C# class library with shared code.
+This template contains an example .NET 11 [Blazor WebAssembly](https://docs.microsoft.com/aspnet/core/blazor/?view=aspnetcore-6.0#blazor-webassembly) client application, a .NET 10 C# [Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-overview), and a C# class library with shared code.
 
-> Note: Azure Functions only supports .NET 7 in the isolated process execution model
+> Note: the Client is .NET 11 (built in the GitHub workflow). The Api is .NET 10 isolated, the newest runtime Azure Static Web Apps managed Functions lists; move it to .NET 11 when SWA lists it.
 
 ## Getting Started
 

@@ -24,6 +24,6 @@ public class ScheduleLoadRetryPolicyTests
     [InlineData(null, false)]
     public void IsRetriableError_matches_api_and_timeout_only(string? error, bool retriable)
     {
-        ScheduleLoadRetryPolicy.IsRetriableError(error).Should().Be(retriable);
+        ScheduleLoadRetryPolicy.IsRetriableError(error!).Should().Be(retriable);
     }
 }
