@@ -17,11 +17,18 @@
 
 @if (SelectedTheme != FamilyEventTheme.None)
 {
-    <div class="family-theme-backdrop is-@SelectedTheme" aria-hidden="true"></div>
+    <div class="family-strip is-@SelectedTheme" aria-hidden="true"></div>
 }
 
-<main class="camping-page @(SelectedTheme != FamilyEventTheme.None ? $"family-theme is-{SelectedTheme}" : "")">
-    <h1>Family Events</h1>
+<main class="camping-page family-calm @(SelectedTheme != FamilyEventTheme.None ? $"is-{SelectedTheme}" : "is-plain")">
+    <h1>
+        <svg class="family-holly" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+            <path d="M20 22c-4-7-12-8-16-5 4 1 5 4 4 7 4-3 9-3 12-2z" fill="#1e5c3a" />
+            <path d="M20 22c4-7 12-8 16-5-4 1-5 4-4 7-4-3-9-3-12-2z" fill="#2a7a4e" />
+            <circle cx="17" cy="24" r="3.4" fill="#a3171c" /><circle cx="23" cy="24" r="3.4" fill="#c4232a" /><circle cx="20" cy="28.5" r="3.4" fill="#a3171c" />
+        </svg>
+        Family Events
+    </h1>
     <SchedulePwaInstallPrompt Message="Add Family Events to your home screen for one-tap access." />
 
     @ErrorMessageFor(null)
@@ -149,7 +156,7 @@
         else
         {
             var familyEvent = SelectedEvent;
-            <section class="camping-card">
+            <section class="camping-card family-event-card">
                 <h2>@familyEvent.Title</h2>
                 <p class="family-event-when">@FormatWhen(familyEvent)</p>
                 @if (!string.IsNullOrWhiteSpace(familyEvent.Location))
@@ -187,9 +194,9 @@
             @if (!IsLocked)
             {
                 <section class="camping-card">
-                    <h2>Who are you?</h2>
+                    <h2>@StepBadge("name")Your name</h2>
                     <div class="camping-field">
-                        <label for="voter-name">Your name</label>
+                        <label for="voter-name">Type your name</label>
                         <input id="voter-name" class="form-control camping-input" @ref="nameInput" @bind="name" @bind:after="OnNameChanged" placeholder="Enter your name" autocomplete="name" />
                     </div>
                     @ErrorMessageFor("name")
@@ -201,7 +208,7 @@
             {
                 var summary = FamilyEventRules.SummarizeRsvps(familyEvent.Rsvps);
                 <section class="camping-card">
-                    <h2>@(IsLocked ? "Who came" : "Are you coming?")</h2>
+                    <h2>@StepBadge("rsvp")@(IsLocked ? "Who came" : "Are you coming?")</h2>
                     <p class="family-rsvp-summary">
                         <strong>@summary.GoingFamilies @(summary.GoingFamilies == 1 ? "family" : "families") going</strong>
                         @if (summary.GoingPeople > 0)
@@ -241,8 +248,13 @@
                             @foreach (var (status, label) in RsvpChoices)
                             {
                                 <button type="button"
-                                        class="btn camping-btn @(rsvpStatus == status ? "btn-primary" : "btn-outline-secondary")"
+                                        class="btn camping-btn family-rsvp-choice @(rsvpStatus == status ? "btn-primary is-chosen" : "btn-outline-secondary")"
+                                        aria-pressed="@(rsvpStatus == status ? "true" : "false")"
                                         @onclick="() => PickRsvpStatus(status)">
+                                    @if (rsvpStatus == status)
+                                    {
+                                        <span aria-hidden="true">✓ </span>
+                                    }
                                     @label
                                 </button>
                             }
@@ -325,7 +337,7 @@
             @if (!IsLocked)
             {
                 <section class="camping-card">
-                    <h2>Potluck</h2>
+                    <h2>@StepBadge("bring")What will you bring?</h2>
                     <div class="camping-field">
                         <label for="bringing">@(string.IsNullOrWhiteSpace(familyEvent.BringPrompt) ? "What do you plan to bring?" : familyEvent.BringPrompt)</label>
                         <input id="bringing" class="form-control camping-input" @bind="bringing" placeholder="e.g. chips and salsa" />
@@ -802,6 +814,44 @@
     }
 
     private bool IsLocked => SelectedEvent != null && FamilyEventRules.IsLocked(SelectedEvent.Date, Today);
+
+    // Step numbers for the headings: only the steps that are shown get a number, counted in order.
+    // A locked (read-only) event shows no badges.
+    private RenderFragment StepBadge(string step) => builder =>
+    {
+        var number = StepNumber(step);
+        if (number == 0)
+        {
+            return;
+        }
+
+        builder.OpenElement(0, "span");
+        builder.AddAttribute(1, "class", "family-step");
+        builder.AddAttribute(2, "aria-hidden", "true");
+        builder.AddContent(3, number.ToString(CultureInfo.InvariantCulture));
+        builder.CloseElement();
+        builder.OpenElement(4, "span");
+        builder.AddAttribute(5, "class", "family-visually-hidden");
+        builder.AddContent(6, $"Step {number}: ");
+        builder.CloseElement();
+    };
+
+    private int StepNumber(string step)
+    {
+        if (IsLocked || SelectedEvent == null)
+        {
+            return 0;
+        }
+
+        var steps = new List<string> { "name" };
+        if (SelectedEvent.RsvpEnabled)
+        {
+            steps.Add("rsvp");
+        }
+
+        steps.Add("bring");
+        return steps.IndexOf(step) + 1;
+    }
 
     private string SelectedTheme => SelectedEvent == null ? FamilyEventTheme.None : FamilyEventTheme.For(SelectedEvent);
 

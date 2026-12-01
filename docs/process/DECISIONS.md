@@ -2,6 +2,18 @@
 
 Newest first. Append only: a changed decision gets a new entry; old entries are never edited. Photo shoot decisions made before this log are in [docs/photoshoot/POC-DECISIONS.md](../photoshoot/POC-DECISIONS.md).
 
+## 2026-12-01: Christmas and camping clearly different, with soft solid colours
+- **Decided (Luke):** "We wanna make sure that we are visually different between camping and Christmas but we can do that with Solid softer colors too." Christmas: soft pink-cream page, red accents, green chosen RSVP. Camping: soft sage page, forest-green accents, brown chosen RSVP. Each keeps its own top strip. Colours in the [design](../designs/2026-12-01-family-events-calmer-look.md).
+- **Adds to:** the calmer-look entry below (which had both themes share one cream page).
+
+## 2026-12-01: Family Events calmer look, design approved by Luke
+- **Decided (Luke):** `/FamilyEvents` gets a calmer, easier-to-read look for older and non-technical relatives; look only, nothing it does changes. Design: [docs/designs/2026-12-01-family-events-calmer-look.md](../designs/2026-12-01-family-events-calmer-look.md).
+- **Christmas touch:** the picture pattern stays only as a thin strip at the top; plain cream background, white cards, red title with a holly sprig. No full-page pattern, string of lights, title emoji or candy-cane borders.
+- **Steps:** the first sections are numbered Step 1 "Your name", Step 2 "Are you coming?", Step 3 "What will you bring?" (numbers adjust when an event has no RSVP; hidden when locked).
+- **Camping and unthemed events** get the same calm style (camping strip and green accent; no strip for unthemed).
+- **Bigger text and buttons:** body 18–19 px, nothing under 16 px, inputs and main buttons at least 56 px tall, WCAG AA contrast.
+- `/Camping`, `/FamilyNotes` and `/Sports` stay as they are.
+
 ## 2026-11-30: Five accessibility and web-practice fixes
 - **Decided:** build the five fixes from the 2026-11-17 modern web review that were tagged "safe to build now":
   - The menu button has an accessible name and says whether the menu is open (`aria-expanded`).
