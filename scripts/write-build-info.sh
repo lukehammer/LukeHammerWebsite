@@ -20,9 +20,10 @@ MAX_DESC=80
 format_pacific() { TZ=$PACIFIC date -d "@$1" '+%b %-d, %Y %-I:%M %p'; }
 format_utc() { date -u -d "@$1" '+%Y-%m-%dT%H:%M:%SZ'; }
 
-# Trims to about 80 characters.
+# Trims to about 80 characters, after dropping a trailing " (preview)" / " (preview only)" (any case).
 trim_desc() {
-  local s="$1"
+  local s
+  s=$(printf '%s' "$1" | sed -E 's/[[:space:]]*\((preview|preview only)\)[[:space:]]*$//I')
   if [ "${#s}" -gt "$MAX_DESC" ]; then s="${s:0:$((MAX_DESC - 1))}…"; fi
   printf '%s' "$s"
 }
@@ -49,6 +50,9 @@ self_test() {
   # Early UTC next day is still the previous Pacific evening
   got=$(format_pacific "$(date -u -d '2026-12-02 05:42:00' +%s)"); check "evening before UTC midnight" "$got" "Dec 1, 2026 9:42 PM"
   got=$(trim_desc "$(printf 'x%.0s' $(seq 1 100))"); check "trim length" "${#got}" "80"
+  got=$(trim_desc "Footer on every page (preview)"); check "strip (preview)" "$got" "Footer on every page"
+  got=$(trim_desc "Footer on every page (Preview Only)"); check "strip (preview only), any case" "$got" "Footer on every page"
+  got=$(trim_desc "Preview pages stay (previewed) here"); check "keep other text" "$got" "Preview pages stay (previewed) here"
   exit "$fail"
 }
 

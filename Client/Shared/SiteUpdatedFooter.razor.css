@@ -50,3 +50,13 @@
     outline: 2px solid #0b5394;
     outline-offset: 2px;
 }
+
+/* Bigger tap targets for the button and commit links; text stays 13px. */
+.site-updated a.seg,
+.toggle {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 0.4rem 0.625rem;
+    box-sizing: border-box;
+}
