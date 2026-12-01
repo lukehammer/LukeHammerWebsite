@@ -2,6 +2,12 @@
 
 Newest first. Append only: a changed decision gets a new entry; old entries are never edited. Photo shoot decisions made before this log are in [docs/photoshoot/POC-DECISIONS.md](../photoshoot/POC-DECISIONS.md).
 
+## 2026-12-01: "Last updated" footer design approved by Luke
+- **Decided (Luke):** every page gets a quiet grey footer: when the last code change was made and when it was deployed, to the minute in Pacific time, the change's description (the PR title) with its short code linking to GitHub in a new tab, and a "Last 5 changes" list. Preview sites say "Preview of PR #n".
+- **How:** the deploy workflow writes `build-info.json` with the times and history just before upload; the footer component reads it fresh on every page load.
+- **Left out:** a per-page "this page changed" time (misleading, since shared files and data don't move it), a full changelog, a "reload for new version" prompt.
+- **Design:** [docs/designs/2026-12-01-last-updated-footer.md](../designs/2026-12-01-last-updated-footer.md).
+
 ## 2026-12-01: Christmas and camping clearly different, with soft solid colours
 - **Decided (Luke):** "We wanna make sure that we are visually different between camping and Christmas but we can do that with Solid softer colors too." Christmas: soft pink-cream page, red accents, green chosen RSVP. Camping: soft sage page, forest-green accents, brown chosen RSVP. Each keeps its own top strip. Colours in the [design](../designs/2026-12-01-family-events-calmer-look.md).
 - **Adds to:** the calmer-look entry below (which had both themes share one cream page).
