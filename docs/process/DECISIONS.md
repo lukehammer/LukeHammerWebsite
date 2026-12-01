@@ -2,6 +2,32 @@
 
 Newest first. Append only: a changed decision gets a new entry; old entries are never edited. Photo shoot decisions made before this log are in [docs/photoshoot/POC-DECISIONS.md](../photoshoot/POC-DECISIONS.md).
 
+## 2026-11-30: Five accessibility and web-practice fixes
+- **Decided:** build the five fixes from the 2026-11-17 modern web review that were tagged "safe to build now":
+  - The menu button has an accessible name and says whether the menu is open (`aria-expanded`).
+  - Photo Library thumbnails and the shot page's photo picker give their width and height, so the page does not jump as photos load.
+  - Animations, transitions and smooth scrolling are cut short for visitors whose device asks for reduced motion.
+  - Links that open a new tab have `rel="noopener"` (never `nofollow` added). The unused `SurveyPrompt` template leftover was left alone.
+  - The start-up script moved from `index.html` to `Client/wwwroot/js/site-boot.js`, with the same behaviour.
+
+## 2026-11-30: Show Planner and Capture Checklist marked "Demo"
+- **Decided (Luke, via the Master chat):** on `/projects`, the Show Planner and Capture Checklist cards carry the same "Demo" badge as ShowStill. No other wording changes.
+
+## 2026-11-30: No more projects added for now
+- **Decided (Luke, via the Master chat):** Lucky Levi Website, Quintrell Construction and FM Global Coffee Maker stay off the Projects page.
+
+## 2026-11-30: Cursor rule files kept
+- **Decided (Luke, via the Master chat):** the rule files in `.cursor/rules/` are kept as they are, alongside the project profile.
+
+## 2026-11-30: Project janitor retired
+- **Decided (Luke, via the Master chat):** this project's own janitor was retired; the shared "Janitor Jerry" covers all projects.
+
+## 2026-11-24: Greg Moreland stays on the Projects page
+- **Decided (Luke):** the Greg Moreland card stays on `/projects`.
+
+## 2026-11-24: ShowStill demo card put live
+- **Decided (Luke):** the ShowStill demo card was put live (PR #48).
+
 ## 2026-11-18: ShowStill demo linked on the Projects page
 - **Decided (Luke):** the ShowStill card on `/projects` has a "Demo" badge and two links, both opening in a new tab with no `nofollow`: "See how it works (preview)" (brave-cliff-03cdb131e.6.azurestaticapps.net/demo.html) and "View the photo library" (the same site's home page, 12 finished, labelled photos). The text says the app itself is still being built.
 - **Replaces:** the 2026-11-14 choice that ShowStill had a description only and no link. ShowStill stays the last card.

@@ -42,7 +42,7 @@ else
                             <button type="button" class="pr-stage-pick @(isSelected ? "pr-stage-pick-on" : "")" aria-pressed="@(isSelected ? "true" : "false")" @onclick="() => SelectPhoto(photo.Summary.Id)">
                                 @if (photo.Summary.Thumb.Widths.Count > 0)
                                 {
-                                    <img src="@State.Api.ThumbUrl(photo.Summary, 480)" alt="" loading="lazy" />
+                                    <img src="@State.Api.ThumbUrl(photo.Summary, 480)" alt="" loading="lazy" width="@photo.Summary.Thumb.Width" height="@photo.Summary.Thumb.Height" />
                                 }
                                 <span>Photo @index</span>
                             </button>
