@@ -1,0 +1,52 @@
+.site-updated {
+    margin: 2rem 0 0;
+    padding: 0.75rem 1.5rem 1rem;
+    border-top: 1px solid #d6d5d5;
+    background: #fff;
+    color: #595959; /* 7:1 on white */
+    font-size: 0.8125rem; /* 13px */
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.line,
+.recent {
+    margin: 0;
+}
+
+.recent {
+    padding: 0.25rem 0 0 1rem;
+}
+
+.recent li {
+    margin: 0.125rem 0;
+}
+
+.seg {
+    display: inline-block;
+    margin-right: 0.75rem;
+}
+
+.preview {
+    font-weight: 600;
+}
+
+.site-updated a,
+.toggle {
+    color: #0b5394; /* 7:1 on white */
+    text-decoration: underline;
+}
+
+.toggle {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+}
+
+.site-updated a:focus-visible,
+.toggle:focus-visible {
+    outline: 2px solid #0b5394;
+    outline-offset: 2px;
+}
