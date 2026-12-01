@@ -1,10 +1,19 @@
 {
     "routes": [
         {
+            "route": "/photoshoot",
+            "redirect": "https://capturechecklist.com",
+            "statusCode": 301
+        },
+        {
+            "route": "/photoshoot/*",
+            "redirect": "https://capturechecklist.com",
+            "statusCode": 301
+        },
+        {
             "route": "/photos",
-            "headers": {
-                "Link": "</api/photoreview/library/data>; rel=\"alternate\"; type=\"application/json\"; title=\"Photo library data (JSON)\", </api/photoreview/library/manifest>; rel=\"alternate\"; type=\"application/json\"; title=\"Photo library manifest (JSON)\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\""
-            }
+            "redirect": "https://myvisibilitytoolkit.com",
+            "statusCode": 301
         }
     ],
     "navigationFallback": {
