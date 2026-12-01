@@ -1,3 +1,5 @@
+> **Retired on 2026-12-01.** The photo shoot planner and Photo Library were removed from lukehammer.com; kept here as history only.
+
 # Lucky Luke Magic — Photo Shoot Planner & Director
 
 A private, mobile-first tool inside LukeHammer.com for planning and running the Lucky Luke Magic studio photo shoot. It lives entirely under `/photoshoot` and is reachable from a single **Photo Shoot** item in the site's side navigation.

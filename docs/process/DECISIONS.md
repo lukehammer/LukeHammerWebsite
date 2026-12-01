@@ -2,6 +2,16 @@
 
 Newest first. Append only: a changed decision gets a new entry; old entries are never edited. Photo shoot decisions made before this log are in [docs/photoshoot/POC-DECISIONS.md](../photoshoot/POC-DECISIONS.md).
 
+## 2026-12-01: No real security for Family Events and Sports organizer
+- **Decided (Luke):** "I'm not worried about security there that's just a test out for me and my family If it went away tomorrow there wouldn't be a problem. No need for real security."
+- **Effect:** the current organizer code stays as it is. Moving it to an `ORGANIZER_CODE` setting and the Sports "Luke needs the code" fix are dropped.
+
+## 2026-12-01: Photo shoot area and Photo Library retired
+- **Decided (Luke):** "let's depercate that page tottally and only use capturechecklist.com" for the photo shoot planner and review, and for `/photos` "We will send people to capture checklist or myvisibilitytoolkit.com".
+- **Effect:** `/photoshoot` and `/photoshoot/*` forward (301) to https://capturechecklist.com, and `/photos` to https://myvisibilitytoolkit.com. The pages, APIs, shared code, tests, nav links and the old hard-coded password code are removed.
+- **Data:** stored data is kept untouched in the `photoshoot` container and was backed up on 2026-12-01 to a read-only backup on Luke's PC.
+- **Shelved:** the safer sign-in design (branch `claude/photoshoot-safer-signin-ba6432`).
+
 ## 2026-12-01: Christmas and camping clearly different, with soft solid colours
 - **Decided (Luke):** "We wanna make sure that we are visually different between camping and Christmas but we can do that with Solid softer colors too." Christmas: soft pink-cream page, red accents, green chosen RSVP. Camping: soft sage page, forest-green accents, brown chosen RSVP. Each keeps its own top strip. Colours in the [design](../designs/2026-12-01-family-events-calmer-look.md).
 - **Adds to:** the calmer-look entry below (which had both themes share one cream page).

@@ -6,10 +6,10 @@ This is the project-specific half of the `agent-team` plugin's dispatcher playbo
 - **What it is:** Luke's personal website, lukehammer.com. Besides the public pages (home, Lucky Luke, Services, Resume, Programmer, PDX Magic Jam), it holds several family and work tools:
   - **Family Events** (`/FamilyEvents`): potlucks with theme voting, RSVPs, sign-up lists and Q&A. See [README.md](../../README.md#family-events-potlucks).
   - **Sports** (`/Sports`): the kids' game schedule, editable by family. See [README.md](../../README.md#sports-schedule-crud).
-  - **Photo Shoot planner, director and photo review** (`/photoshoot/...`) and the public **Photo Library** (`/photos`). See [docs/photoshoot/README.md](../photoshoot/README.md).
+  - ~~Photo Shoot planner and public Photo Library~~ retired 2026-12-01: `/photoshoot/*` forwards to capturechecklist.com and `/photos` to myvisibilitytoolkit.com. History in [docs/photoshoot/README.md](../photoshoot/README.md).
 - **Owner:** Luke, a magician and performer, not a software expert. Use plain words.
 - **Users or personas:**
-  - Visitors (public pages, the photo library, AI tools reading the library data).
+  - Visitors (public pages).
   - Family members (Family Events and Sports; no sign-in, they type their name).
   - Luke as organizer (Family Events and Sports, by organizer code).
   - Photo shoot owner and photographer (signed-in roles), plus photo-review visitors.
@@ -17,20 +17,19 @@ This is the project-specific half of the `agent-team` plugin's dispatcher playbo
 ## 2. Repo and stack
 - **Repo:** `lukehammer/LukeHammerWebsite`, **public**. Default branch: `main`.
 - **Layout:**
-  - `Client/`: Blazor WebAssembly site on .NET 11 (pages in `Client/Pages`, photo shoot UI in `Client/PhotoShoot` and `Client/Pages/PhotoShoot`, static files in `Client/wwwroot`, SWA routes in `Client/staticwebapp.config.json`).
+  - `Client/`: Blazor WebAssembly site on .NET 11 (pages in `Client/Pages`, static files in `Client/wwwroot`, SWA routes in `Client/staticwebapp.config.json`).
   - `Api/`: Azure Functions API (.NET 10 isolated, the newest SWA managed Functions lists), with seed data in `Api/data`.
   - `Shared/`: models and rules shared by both (netstandard2.0, so Client and Api can both use it).
   - `UnitTest/`: xUnit tests (net10.0, matching the Api).
   - `tools/`, `scripts/`: one-off tools (seed formatting, photo import, copy-to-blob).
-  - `docs/photoshoot/`: photo shoot docs, status and decisions.
+  - `docs/photoshoot/`: history of the retired photo shoot planner.
 - **Solution or entry points:** `BlazorStaticWebApps.sln`.
 
 ## 3. Commands
 - **Build:** `dotnet build BlazorStaticWebApps.sln`
-- **Unit tests:** `dotnet test UnitTest/UnitTest.csproj` (photo shoot only: add `--filter "FullyQualifiedName~PhotoShoot"`).
+- **Unit tests:** `dotnet test UnitTest/UnitTest.csproj`.
 - **E2E tests:** none yet. Browser checks so far were done by hand (see [STATUS.md](../photoshoot/STATUS.md)).
 - **Run locally:** API with `scripts/start-api.ps1` (port 7071, creates `Api/local.settings.json` from the example). Client with `Client/restart-dev.ps1` (port 5000). Optional `swa start http://localhost:5000 --api-location http://localhost:7071` gives one address on port 4280.
-- **Dev sign-in bypass:** photo shoot only, `PHOTOSHOOT_DEV_AUTH=true` in `Api/local.settings.json`. It works only when `WEBSITE_SITE_NAME` is not set, so never in Azure.
 
 ## 4. Worktrees and pushing
 - **New worktree:** no script; the Claude Desktop worktree default (one worktree and one `claude/...` branch per child).
@@ -43,13 +42,11 @@ This is the project-specific half of the `agent-team` plugin's dispatcher playbo
 - **Hosting:** Azure Static Web App `LukeHammerWebsite` (resource group `Luke_Hammer`), site lukehammer.com.
 - **Deploy:** GitHub Actions ([workflow](../../.github/workflows/azure-static-web-apps-agreeable-wave-05d270b1e.yml)). A push to `main` deploys production. Each pull request gets its own preview (staging) site.
 - **Preview limit:** the app allows only **three** preview sites. When all three are in use, the PR build fails ("maximum number of staging environments"). Remove previews of merged or closed PRs first with `az staticwebapp environment delete`; never delete `default` (production). Luke wants this done by hand, not automated.
-- **Storage and data:** Azure Blob storage account `lukehammerweb`, reached through the app setting `LUKE_HAMMER_WEBSITE`. Family Events and Sports data live in container `camping-potluck`; the photo shoot and photo review in private container `photoshoot`. Sports edits are also backed up to `Api/data/sports-schedules.json` on GitHub.
+- **Storage and data:** Azure Blob storage account `lukehammerweb`, reached through the app setting `LUKE_HAMMER_WEBSITE`. Family Events and Sports data live in container `camping-potluck`; the retired photo shoot data stays untouched in private container `photoshoot` (backed up 2026-12-01). Sports edits are also backed up to `Api/data/sports-schedules.json` on GitHub.
 - **Cost rule:** no paid services without Luke's approval. Heavy image work runs in the browser, and no AI model is used on photos (see [POC-DECISIONS.md](../photoshoot/POC-DECISIONS.md)).
 
 ## 6. Rules never to weaken
 - **Saved data is permanent** (from `.cursor/rules/data-safety.mdc`). Real families save data on this site. Never delete, reset, overwrite or re-seed it, in code or by command. Model changes are additive and backward compatible. Seeds only add missing records. Keep the ETag concurrency check on every save. Never run code or tests against production storage. If a change would need migrating or removing data, stop and ask Luke.
-- **Photo shoot access:** `photoshoot-owner` and `photoshoot-photographer` roles are checked on the server. The dev bypass must never work in Azure.
-- **Photo review admin:** one bound admin account; a binding is create-only and never widened. See [claude-website-status.md](../photoshoot/claude-website-status.md).
 - **Locked events:** a Family Event locks 3 days after its last day; after that the API refuses every change, including Luke's.
 - **Public repo:** no keys, connection strings, tokens, passwords or personal contact details in any committed file. `Api/local.settings.json` stays uncommitted.
 - **Naming** (from `.cursor/rules/naming.mdc`): spell out names, no abbreviations except lambda parameters, `ex` and loop counters.
@@ -91,7 +88,6 @@ This is the project-specific half of the `agent-team` plugin's dispatcher playbo
   | Visitor | Open the site signed out. |
   | Family member | Open `/FamilyEvents` or `/Sports` and type any name other than Luke's. |
   | Organizer (Luke) | Enter the organizer code on `/FamilyEvents` or `/Sports`. Local value: **OPEN** (never commit it). |
-  | Photo shoot owner | `PHOTOSHOOT_DEV_AUTH=true` locally, owner role (see [ARCHITECTURE.md](../photoshoot/ARCHITECTURE.md)). |
   | Photographer | Same bypass with the photographer role. |
 - **Run the app locally for review:** `scripts/start-api.ps1` (7071) and `Client/restart-dev.ps1` (5000), with **no** storage connection string in `Api/local.settings.json`, so the API uses the local temp store. Dev sign-in off unless testing the photo shoot.
 - **E2E runner and support files:** none yet.
