@@ -896,7 +896,7 @@ body:has(.family-calm.is-camping) {
     margin: 0 0 1.25rem;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1000px) {
     .family-calm .family-rsvp-buttons {
         grid-template-columns: repeat(3, 1fr);
     }
